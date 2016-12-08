@@ -5,7 +5,16 @@ For now you can find information on how to setup the extension to check for upda
 
 ## Setting up apt to check for updates without password input
 
-### Setup a script for updates (Debian/Ubuntu)
+These are the instructions to get updates without having to input the password. You can choose from 1a or 1b (both do the same thing!), and then go to 2.
+
+### 1a With a script
+- The easy way is to download the script:
+[script.sh](https://raw.githubusercontent.com/franglais125/apt-update-indicator/master/scripts/enable_passwordless_checks.sh)
+- and to execute with sudo:
+`sudo enable_passwordless_checks.sh`
+
+### 1b Detailed steps
+#### Setup a script for updates (Debian/Ubuntu)
 - Simply create the file `/usr/local/bin/updater` with the following content:
 
 ```
@@ -17,7 +26,7 @@ apt update
 `sudo chmod 0755 /usr/local/bin/updater`
 
 
-### Edit a sudoers file
+#### Edit a sudoers file
 - Open a _sudoers_ editor and create a new file "update": `sudo visudo -f /etc/sudoers.d/update`
 - In the file include the following content:
 
@@ -32,6 +41,6 @@ Cmnd_Alias UPDATER_ONLY = /usr/local/bin/updater
 %john ALL= NOPASSWD: UPDATER_ONLY
 ```
 
-### Extension setting
+### 2) Extension setting
 - You also need to go to the Advanced settings and check the corresponding option.
 - By default, the command given works with this wiki. If different filenames/paths are used, the command in the settings needs to be tweaked accordingly.
