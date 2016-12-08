@@ -10,8 +10,8 @@ These are the instructions to get updates without having to input the password. 
 ### 1a With a script
 - The easy way is to download the script:
 [script.sh](https://raw.githubusercontent.com/franglais125/apt-update-indicator/master/scripts/enable_passwordless_checks.sh)
-- and to execute with sudo:
-`sudo enable_passwordless_checks.sh`
+- and to execute **without** sudo:
+`./enable_passwordless_checks.sh`
 
 ### 1b Detailed steps
 #### Setup a script for updates (Debian/Ubuntu)
