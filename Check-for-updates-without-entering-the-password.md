@@ -1,41 +1,10 @@
-## Setting up apt to check for updates without password input
+# Setting up apt to check for updates without password input
 
-These are the instructions to get updates without having to input the password. You can choose from 1a or 1b (both do the same thing!), and then go to 2.
+You can choose from the following two methods:
 
-### 1a With a script
-- The easy way is to download the script:
-[script.sh](https://raw.githubusercontent.com/franglais125/apt-update-indicator/master/scripts/enable_passwordless_checks.sh)
-- and to execute **without** sudo:
-`./enable_passwordless_checks.sh`
+## [Method 1](https://github.com/franglais125/apt-update-indicator/wiki/Method-1)
+This is the simplest method, simply run a script
 
-### 1b Detailed steps
-#### Setup a script for updates (Debian/Ubuntu)
-- Simply create the file `/usr/local/bin/updater` with the following content:
+## [Method 2](https://github.com/franglais125/apt-update-indicator/wiki/Method-2)
+A detailed explanation to do it manually
 
-```
-#!/bin/bash
-apt update
-```
-
-- Remember to set the proper permissions:
-`sudo chmod 0755 /usr/local/bin/updater`
-
-
-#### Edit a sudoers file
-- Open a _sudoers_ editor and create a new file "update": `sudo visudo -f /etc/sudoers.d/update`
-- In the file include the following content:
-
-```
-Cmnd_Alias UPDATER_ONLY = /usr/local/bin/updater
-%MY_USERNAME ALL= NOPASSWD: UPDATER_ONLY
-```
-
-Where MY_USERNAME is the desired username. For example, if the user is "john", the file would read:
-```
-Cmnd_Alias UPDATER_ONLY = /usr/local/bin/updater
-%john ALL= NOPASSWD: UPDATER_ONLY
-```
-
-### 2) Extension setting
-- You also need to go to the Advanced settings and check the corresponding option.
-- By default, the command given works with this wiki. If different filenames/paths are used, the command in the settings needs to be tweaked accordingly.
