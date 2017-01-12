@@ -1,4 +1,4 @@
-## Edit a sudoers file
+# Edit a sudoers file
 - Open a _sudoers_ editor and create a new file "update": `sudo visudo -f /etc/sudoers.d/update`
 - In the file include the following content:
 
