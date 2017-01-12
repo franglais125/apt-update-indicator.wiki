@@ -1,5 +1,5 @@
 # Detailed steps
-## Setup a script for updates (Debian/Ubuntu)
+## Setup a script for updates
 - Simply create the file `/usr/local/bin/updater` with the following content:
 
 ```
@@ -11,21 +11,7 @@ apt update
 `sudo chmod 0755 /usr/local/bin/updater`
 
 
-## Edit a sudoers file
-- Open a _sudoers_ editor and create a new file "update": `sudo visudo -f /etc/sudoers.d/update`
-- In the file include the following content:
-
-```
-Cmnd_Alias UPDATER_ONLY = /usr/local/bin/updater
-%MY_USERNAME ALL= NOPASSWD: UPDATER_ONLY
-```
-
-Where MY_USERNAME is the desired username. For example, if the user is "john", the file would read:
-```
-Cmnd_Alias UPDATER_ONLY = /usr/local/bin/updater
-%john ALL= NOPASSWD: UPDATER_ONLY
-```
-
-# Extension setting
-- You also need to go to the Advanced settings and check the corresponding option.
-- By default, the command given works with the information provided in this wiki. If different filenames/paths are used, the command in the settings needs to be tweaked accordingly.
+## Allow the script to be executed
+You can do this either using sudo or policykit.
+### sudo: [Link](https://github.com/franglais125/apt-update-indicator/wiki/Using-sudo)
+### policykit: [Link](https://github.com/franglais125/apt-update-indicator/wiki/Using-policykit)
