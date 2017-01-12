@@ -13,5 +13,5 @@ apt update
 
 ## Allow the script to be executed
 You can do this either using sudo or policykit.
-### sudo: [Link](https://github.com/franglais125/apt-update-indicator/wiki/Using-sudo)
-### policykit: [Link](https://github.com/franglais125/apt-update-indicator/wiki/Using-policykit)
+- sudo: [Link](https://github.com/franglais125/apt-update-indicator/wiki/Using-sudo)
+- policykit: [Link](https://github.com/franglais125/apt-update-indicator/wiki/Using-policykit)
